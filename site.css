@@ -130,3 +130,4 @@ footer a{color:var(--soft)}
 #somPainel[hidden]{display:none}
 #somPainel label{display:block;margin:4px 0 10px;font-weight:500}
 #somPainel input{display:block;width:100%;margin-top:6px;accent-color:#C2186A;height:28px}
+.capa .mar{display:none}
