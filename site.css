@@ -95,3 +95,22 @@ footer a{color:var(--soft)}
 .serv .btn{margin-top:16px;font-size:16px;padding:13px 26px}
 .topo nav a{font-size:14px}
 .ex span{display:block}.ex em{display:block;margin-top:6px;font-style:normal}
+
+/* ===== mais cor, degradês e botões vivos ===== */
+.btn,.btn.dourado{background:linear-gradient(120deg,#C2186A 0%,#9B2A8F 50%,#C2186A 100%);background-size:220% 100%;border:0;color:#fff;box-shadow:0 8px 20px rgba(194,24,106,.32);transition:transform .18s,box-shadow .25s,background-position .5s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.95);box-shadow:0 3px 10px rgba(194,24,106,.3);background-position:100% 0}
+.btn.sec{background:rgba(255,255,255,.55);color:var(--deep);border:1.5px solid #C2186A;box-shadow:none;backdrop-filter:blur(4px)}
+.btn.sec:active{background:rgba(194,24,106,.12)}
+.faixa.escura .btn.sec{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.75);color:#fff}
+@media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(194,24,106,.4);background-position:100% 0}}
+@media (prefers-reduced-motion:no-preference){.capa .btn{animation:pulsa 2.8s ease-in-out infinite}@keyframes pulsa{0%,100%{box-shadow:0 8px 20px rgba(194,24,106,.35)}50%{box-shadow:0 8px 34px rgba(238,143,160,.85)}}}
+#cuidado{background:linear-gradient(180deg,#FFFFFF 0%,#FFF1F6 45%,#F9DDEA 100%)}
+.faixa.rosa{background:linear-gradient(185deg,#F1DDF3 0%,#F8D3E4 50%,#FCDCCD 100%)}
+#historia{background:linear-gradient(180deg,#FFF6F0 0%,#FBE0EA 60%,#F3DDF1 100%)}
+.faixa.escura{background:linear-gradient(185deg,#6E2A86 0%,#9B3F92 45%,#C2186A 100%)}
+.serv,.ex{border:1px solid rgba(194,24,106,.28);background:linear-gradient(165deg,#FFFFFF 0%,#FFF1F7 100%);box-shadow:0 6px 18px rgba(90,30,107,.08);position:relative;overflow:hidden}
+.serv::before,.ex::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#5A1E6B,#C2186A,#F29AA3)}
+.serv h3,.ex b{color:var(--deep)}
+.ex:active,.serv:active{transform:scale(.98)}
+.topo{background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.faixa.escura .btn.dourado{background:#fff;color:#5A1E6B;box-shadow:0 8px 22px rgba(0,0,0,.2)}
