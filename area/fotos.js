@@ -13,7 +13,7 @@ window.FOTOS=[
 {f:"perfil-casaco-azul",n:"Perfil, casaco azul-marinho",t:["reflexão","descanso"],e:[],fx:.42,fy:.3},
 {f:"blazer-pink-maos",n:"Blazer pink, mãos no queixo",t:["leveza","força"],e:["convite"],fx:.5,fy:.42},
 {f:"blazer-pink-rosto",n:"Blazer pink, de perto",t:["acolhimento","propósito"],e:["convite"],fx:.5,fy:.43},
-{f:"blazer-pink-sorrindo",n:"Blazer pink, sorrindo",t:["força","leveza","recomeço"],e:["convite"],fx:.45,fy:.4},
+{f:"blazer-pink-sorrindo",d:1,n:"Blazer pink, sorrindo",t:["força","leveza","recomeço"],e:["convite"],fx:.45,fy:.4},
 {f:"xicara-verde-cortina",n:"Xícara verde, olhar sereno",t:["reflexão","descanso"],e:["bastidores"],fx:.45,fy:.4},
 {f:"camisa-pink-planta",d:1,n:"Camisa pink, de lado, com folhagem",t:["força","propósito","recomeço"],e:["convite"],fx:.52,fy:.3},
 {f:"camisa-pink-olhando",n:"Camisa pink, olhando para cima",t:["gratidão","leveza","recomeço"],e:[],fx:.35,fy:.4},
