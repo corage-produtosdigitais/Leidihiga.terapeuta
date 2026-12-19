@@ -114,3 +114,15 @@ footer a{color:var(--soft)}
 .ex:active,.serv:active{transform:scale(.98)}
 .topo{background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
 .faixa.escura .btn.dourado{background:#fff;color:#5A1E6B;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+
+/* ===== cores mais fortes ===== */
+#cuidado{background:linear-gradient(185deg,#F7D2E4 0%,#EDB0D2 55%,#DDA6DD 100%)}
+#cuidado .sub,#cuidado>.in>p{color:#4A1560}
+.faixa.rosa{background:linear-gradient(185deg,#7B3A98 0%,#B04FA0 50%,#EE8FA0 100%);color:#fff}
+.faixa.rosa h2{color:#fff}.faixa.rosa .sub{color:#FDEFF6}
+.faixa.rosa .ex{background:rgba(255,255,255,.9)}
+.faixa.rosa details{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.7)!important;color:#fff}
+.faixa.rosa details summary{color:#fff!important}.faixa.rosa details p{color:#fff}
+#historia{background:linear-gradient(185deg,#FBD9CF 0%,#F4B8D0 55%,#E4A9DA 100%)}
+.serv{background:rgba(255,255,255,.78);border-color:rgba(194,24,106,.45)}
+.serv::before,.ex::before{height:6px}
