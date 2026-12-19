@@ -21,6 +21,8 @@ window.FOTOS=[
 {f:"orquidea-frente",n:"Blazer preto, orquídea, de frente",t:["propósito","escuta","cuidar"],e:["convite"],fx:.55,fy:.45},
 {f:"jeans-xicara",n:"Jaqueta jeans, xícara",t:["acolhimento","leveza","gratidão"],e:["bastidores"],fx:.45,fy:.42},
 {f:"xicara-azul-lado",n:"Blusa azul, xícara verde",t:["reflexão","escuta"],e:[],fx:.5,fy:.45},
+{f:"azul-xicara-frente",n:"Blusa azul, xícara verde, de frente",t:["reflexão","propósito","escuta"],e:[],fx:.5,fy:.4},
+{f:"sentada-maos-baixas",n:"Blusa azul, sentada, sorriso suave",t:["acolhimento","escuta","descanso"],e:["convite"],fx:.48,fy:.28},
 {f:"listrada-jardim",n:"Blusa listrada, jardim",t:["leveza","recomeço","gratidão"],e:[],fx:.45,fy:.35}];
 /* assunto do calendário -> temas das fotos */
 window.TEMA_FOTO={"cansaço emocional":["descanso","reflexão"],"quem cuida de quem cuida":["cuidar","propósito"],"dores que não sabemos nomear":["reflexão","escuta"],"autocompaixão":["acolhimento","leveza"],"perdão e gratidão":["gratidão","leveza"],"culpa e limites":["força","reflexão"],"os sinais do corpo":["escuta","descanso"],"maternidade e sobrecarga":["descanso","acolhimento"],"recomeçar":["recomeço","força"],"rotina corrida":["leveza","descanso"],"escuta e acolhimento":["escuta","acolhimento"],"como é a primeira conversa":["acolhimento","propósito"]};
