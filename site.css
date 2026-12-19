@@ -92,3 +92,6 @@ footer a{color:var(--soft)}
 .anel img{object-position:50% 30%}
 @media (prefers-reduced-motion:reduce){.capa,.n,.sol{animation:none}.n1{left:10%}.n3{left:30%}}
 .redonda{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:2px solid var(--ouro);padding:4px;background:#fff}
+.serv .btn{margin-top:16px;font-size:16px;padding:13px 26px}
+.topo nav a{font-size:14px}
+.ex span{display:block}.ex em{display:block;margin-top:6px;font-style:normal}
