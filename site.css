@@ -79,7 +79,7 @@ footer a{color:var(--soft)}
 @media (min-width:760px){.exs{grid-template-columns:repeat(3,1fr)}}
 
 /* pôr do sol suave em movimento, com nuvens */
-.capa{background:linear-gradient(185deg,#4A1658 0%,#7A2A74 28%,#B8447E 55%,#E8838F 78%,#F7C4A5 100%);background-size:100% 220%;animation:ceu 28s ease-in-out infinite alternate}
+.capa{background:linear-gradient(185deg,#7B3A98 0%,#A24A9C 28%,#CF5C96 55%,#EE8FA0 78%,#F9CDB0 100%);background-size:100% 220%;animation:ceu 28s ease-in-out infinite alternate}
 @keyframes ceu{from{background-position:50% 0}to{background-position:50% 100%}}
 .ceu{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .n{position:absolute;left:-40%;width:70%;height:90px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,226,218,.5),rgba(255,226,218,.16) 55%,rgba(255,226,218,0) 72%);filter:blur(10px);animation:nuvem 90s linear infinite}
