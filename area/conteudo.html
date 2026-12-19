@@ -83,7 +83,7 @@ footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:v
 <footer>IAsmin, criada por Eve, imagem e marca<br>Leidi Higa · Terapeuta Integrativa</footer>
 </main>
 <script src="fotos.js"></script><script>
-(function(){
+fotosPronto.then(function(){
 var NUTRI="Leidi Higa",ARROBA="@anjoleidih";
 var FM={reels:"Reels (vídeo curto)",carrossel:"Carrossel",story:"Stories em sequência",dica:"Post de dica",mito:"Mito e verdade",depo:"Post de reflexão",bast:"Bastidores",convite:"Convite para agendar",longo:"Vídeo longo"};
 var OB={atrair:"Atrair novas pessoas",educar:"Educar",conectar:"Conectar",convidar:"Convidar para agendar"};
@@ -112,7 +112,7 @@ var TIPOS=[
 var HTS=[["Universo emocional","#terapiaintegrativa #universoemocionalfeminino #saudeemocional #autocuidado #bemestar #acolhimento"],["Mulheres e rotina","#mulheres #sobrecarga #descansosemculpa #limites #autocompaixao #vidaleve"],["Reconstrução","#recomeco #reconstrucao #gratidao #perdao #novoscapitulos"]];
 var ctrlGancho=0,ult=null,fVolta=0,fIdx=0,fdSem=[];
 function temasDe(t){return window.TEMA_FOTO[t]||[]}
-function fotoSug(){var p=FOTOS[fIdx];$("fImg").src="fotos/"+p.f+".jpg";$("fNome").textContent=p.n;$("fPost").href="estudio.html?foto="+p.f}
+function fotoSug(){var p=FOTOS[fIdx];$("fImg").src=p.s;$("fNome").textContent=p.n;$("fPost").href="estudio.html?foto="+p.f}
 
 function $(i){return document.getElementById(i)}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -167,7 +167,7 @@ function pintaSem(){
  var t="";for(var i=0;i<4;i++)t+='<button type="button" data-i="'+i+'" class="'+(i===semSel?"on":"")+'">Sem '+(i+1)+'</button>';$("sem").innerHTML=t;
  var s=SEM[semSel];$("semNome").textContent="Semana "+(semSel+1)+": "+s.n;
  var us=[],fd=s.d.map(function(d){var i=fotoPara(temasDe(d[2]),d[1],us,0);us.push(i);return i});
- fdSem=fd;var h="";s.d.forEach(function(d,k){var fp=FOTOS[fd[k]];h+='<div class="dia'+(k===hoje?" hoje":"")+'"><img src="fotos/'+fp.f+'.jpg" alt="" style="float:right;width:52px;height:65px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px"><small>'+d[0]+(k===hoje?" · hoje":"")+' · '+esc(FM[d[1]])+'</small><b>'+esc(cap(d[2]))+'</b><br><span class="sub" style="font-size:16px">Objetivo: '+esc(OB[d[3]])+'<br>Foto: '+esc(fp.n)+'</span><button class="btn sec" type="button" data-k="'+k+'">Criar roteiro</button></div>'});
+ fdSem=fd;var h="";s.d.forEach(function(d,k){var fp=FOTOS[fd[k]];h+='<div class="dia'+(k===hoje?" hoje":"")+'"><img src="'+fp.s+'" alt="" style="float:right;width:52px;height:65px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px"><small>'+d[0]+(k===hoje?" · hoje":"")+' · '+esc(FM[d[1]])+'</small><b>'+esc(cap(d[2]))+'</b><br><span class="sub" style="font-size:16px">Objetivo: '+esc(OB[d[3]])+'<br>Foto: '+esc(fp.n)+'</span><button class="btn sec" type="button" data-k="'+k+'">Criar roteiro</button></div>'});
  $("dias").innerHTML=h;
 }
 $("sem").onclick=function(e){var b=e.target.closest("button");if(!b)return;semSel=+b.getAttribute("data-i");pintaSem()};
@@ -183,5 +183,5 @@ $("tipos").innerHTML=TIPOS.map(function(t){return'<div class="card"><b>'+esc(t[0
 $("ctas").innerHTML=Object.keys(CTA).map(function(k){return"<li>"+esc(CTA[k])+"</li>"}).join("");
 $("hts").innerHTML=HTS.map(function(h,i){return'<div class="card"><b>'+esc(h[0])+'</b><p style="margin:6px 0 8px;font-size:17px">'+esc(h[1])+'</p><button class="btn sec" type="button" data-i="'+i+'" style="min-height:46px;font-size:17px;margin:0">Copiar</button></div>'}).join("");
 $("hts").onclick=function(e){var b=e.target.closest("button");if(!b)return;copiar(HTS[+b.getAttribute("data-i")][1],b)};
-})();
+});
 </script></body></html>
