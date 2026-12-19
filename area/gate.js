@@ -1,4 +1,4 @@
-(function(){var K="gate_leidi_ok",SALT="lh-leidi-2026",HASH="8716b4324d6c6e5d1bbb86a80ec98529687f0e034bbc79de6fce8f0de8197c3e",RESET="1",LK="leidi-gate";
+(function(){var K="gate_leidi_ok",SALT="lh-leidi-2026",HASH="2bd5099d316b5c4f92f7eadad356503fb5c3eacdeae16b40b2f6a88a4bf8d53b",RESET="1",LK="leidi-gate";
 try{if(sessionStorage.getItem(K)==="1")return}catch(e){}
 var own=null;try{var o=JSON.parse(localStorage.getItem(LK));if(o&&o.v===RESET)own=o}catch(e){}
 var st=document.createElement("style");st.textContent="main{display:none!important}";document.head.appendChild(st);
