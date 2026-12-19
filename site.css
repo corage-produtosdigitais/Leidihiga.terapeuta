@@ -126,3 +126,7 @@ footer a{color:var(--soft)}
 #historia{background:linear-gradient(185deg,#FBD9CF 0%,#F4B8D0 55%,#E4A9DA 100%)}
 .serv{background:rgba(255,255,255,.78);border-color:rgba(194,24,106,.45)}
 .serv::before,.ex::before{height:6px}
+#somPainel{position:fixed;right:14px;bottom:70px;z-index:60;width:210px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.94);border:1px solid var(--ouro);box-shadow:0 8px 24px rgba(90,30,107,.22);font-size:14px;color:var(--navy)}
+#somPainel[hidden]{display:none}
+#somPainel label{display:block;margin:4px 0 10px;font-weight:500}
+#somPainel input{display:block;width:100%;margin-top:6px;accent-color:#C2186A;height:28px}
