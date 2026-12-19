@@ -53,6 +53,7 @@ footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:v
  <button class="btn" id="gerar" type="button">Montar o roteiro</button>
  <div id="saida" style="display:none">
   <div class="out" id="txt"></div>
+  <div class="card" id="fotoSug" style="display:flex;gap:14px;align-items:center"><img id="fImg" alt="" style="width:84px;height:105px;object-fit:cover;border-radius:12px;flex:none"><div><small style="color:var(--soft)">Foto sugerida pela IAsmin</small><br><b id="fNome"></b><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn sec" id="fPost" style="min-height:44px;font-size:15px;margin:0;padding:8px 12px">Criar post com ela</a><button class="btn sec" id="fOutra" type="button" style="min-height:44px;font-size:15px;margin:0;padding:8px 12px">Outra foto</button></div></div></div>
   <button class="btn" id="cp" type="button">Copiar o roteiro</button>
   <button class="btn sec" id="troca" type="button">Trocar o gancho</button>
   <button class="btn sec" id="cia" type="button">Copiar comando para a minha IA</button>
@@ -81,7 +82,7 @@ footer{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:v
 <a class="btn" href="conteudo-mais.html">Mais ferramentas de conteúdo</a>
 <footer>IAsmin, criada por Eve, imagem e marca<br>Leidi Higa · Terapeuta Integrativa</footer>
 </main>
-<script>
+<script src="fotos.js"></script><script>
 (function(){
 var NUTRI="Leidi Higa",ARROBA="@anjoleidih";
 var FM={reels:"Reels (vídeo curto)",carrossel:"Carrossel",story:"Stories em sequência",dica:"Post de dica",mito:"Mito e verdade",depo:"Post de reflexão",bast:"Bastidores",convite:"Convite para agendar",longo:"Vídeo longo"};
@@ -109,7 +110,9 @@ var TIPOS=[
  ["Convite","Chama para agendar um atendimento .",["Fale da dor, depois do acolhimento","Sem prometer resultado","Link do WhatsApp na bio"]],
  ["Vídeo longo ou Live","Aprofunda. Bom para YouTube e lives.",["Um tema por vídeo","Abertura, 3 blocos, convite","Reaproveite em cortes de Reels"]]];
 var HTS=[["Universo emocional","#terapiaintegrativa #universoemocionalfeminino #saudeemocional #autocuidado #bemestar #acolhimento"],["Mulheres e rotina","#mulheres #sobrecarga #descansosemculpa #limites #autocompaixao #vidaleve"],["Reconstrução","#recomeco #reconstrucao #gratidao #perdao #novoscapitulos"]];
-var ctrlGancho=0,ult=null;
+var ctrlGancho=0,ult=null,fVolta=0,fIdx=0,fdSem=[];
+function temasDe(t){return window.TEMA_FOTO[t]||[]}
+function fotoSug(){var p=FOTOS[fIdx];$("fImg").src="fotos/"+p.f+".jpg";$("fNome").textContent=p.n;$("fPost").href="estudio.html?foto="+p.f}
 
 function $(i){return document.getElementById(i)}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -149,10 +152,12 @@ function gera(novo){
  var t=assunto();if(!t){alert("Escolha ou escreva o assunto.");return}
  if(novo)ctrlGancho=0;
  var f=$("fm").value,o=$("ob").value;ult={f:f,t:t,o:o};
- $("txt").textContent=monta(f,t,o,ctrlGancho);$("saida").style.display="block";
+ if(novo)fVolta=0;fIdx=fotoPara(temasDe(t),f,[],fVolta);
+ $("txt").textContent=monta(f,t,o,ctrlGancho)+"\n\nFOTO SUGERIDA\n"+FOTOS[fIdx].n+" (Banco de fotos)";fotoSug();$("saida").style.display="block";
 }
 $("gerar").onclick=function(){gera(true)};
 $("troca").onclick=function(){ctrlGancho++;gera(false)};
+$("fOutra").onclick=function(){fVolta++;fIdx=fotoPara(temasDe(ult.t),ult.f,[],fVolta);$("txt").textContent=monta(ult.f,ult.t,ult.o,ctrlGancho)+"\n\nFOTO SUGERIDA\n"+FOTOS[fIdx].n+" (Banco de fotos)";fotoSug()};
 $("cp").onclick=function(){copiar($("txt").textContent,this)};
 $("cia").onclick=function(){if(!ult)return;copiar(prompt_ia(ult.f,ult.t,ult.o),this)};
 
@@ -161,13 +166,14 @@ var semSel=0,hoje=(new Date().getDay()+6)%7;
 function pintaSem(){
  var t="";for(var i=0;i<4;i++)t+='<button type="button" data-i="'+i+'" class="'+(i===semSel?"on":"")+'">Sem '+(i+1)+'</button>';$("sem").innerHTML=t;
  var s=SEM[semSel];$("semNome").textContent="Semana "+(semSel+1)+": "+s.n;
- var h="";s.d.forEach(function(d,k){h+='<div class="dia'+(k===hoje?" hoje":"")+'"><small>'+d[0]+(k===hoje?" · hoje":"")+' · '+esc(FM[d[1]])+'</small><b>'+esc(cap(d[2]))+'</b><br><span class="sub" style="font-size:16px">Objetivo: '+esc(OB[d[3]])+'</span><button class="btn sec" type="button" data-k="'+k+'">Criar roteiro</button></div>'});
+ var us=[],fd=s.d.map(function(d){var i=fotoPara(temasDe(d[2]),d[1],us,0);us.push(i);return i});
+ fdSem=fd;var h="";s.d.forEach(function(d,k){var fp=FOTOS[fd[k]];h+='<div class="dia'+(k===hoje?" hoje":"")+'"><img src="fotos/'+fp.f+'.jpg" alt="" style="float:right;width:52px;height:65px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px"><small>'+d[0]+(k===hoje?" · hoje":"")+' · '+esc(FM[d[1]])+'</small><b>'+esc(cap(d[2]))+'</b><br><span class="sub" style="font-size:16px">Objetivo: '+esc(OB[d[3]])+'<br>Foto: '+esc(fp.n)+'</span><button class="btn sec" type="button" data-k="'+k+'">Criar roteiro</button></div>'});
  $("dias").innerHTML=h;
 }
 $("sem").onclick=function(e){var b=e.target.closest("button");if(!b)return;semSel=+b.getAttribute("data-i");pintaSem()};
 $("dias").onclick=function(e){var b=e.target.closest("button");if(!b)return;var d=SEM[semSel].d[+b.getAttribute("data-k")];
  $("fm").value=d[1];$("tm").value=d[2];$("tl").value="";$("ob").value=d[3];abre("a2");gera(true);$("a2").scrollIntoView({behavior:"smooth"})};
-$("cpSem").onclick=function(){var s=SEM[semSel],t="Semana "+(semSel+1)+": "+s.n+"\n";s.d.forEach(function(d){t+="\n"+d[0]+" · "+FM[d[1]]+" · "+cap(d[2])});copiar(t,this)};
+$("cpSem").onclick=function(){var s=SEM[semSel],t="Semana "+(semSel+1)+": "+s.n+"\n";s.d.forEach(function(d){t+="\n"+d[0]+" · "+FM[d[1]]+" · "+cap(d[2])+" · Foto: "+FOTOS[fdSem[k]].n});copiar(t,this)};
 pintaSem();
 
 // tipos
@@ -178,4 +184,4 @@ $("ctas").innerHTML=Object.keys(CTA).map(function(k){return"<li>"+esc(CTA[k])+"<
 $("hts").innerHTML=HTS.map(function(h,i){return'<div class="card"><b>'+esc(h[0])+'</b><p style="margin:6px 0 8px;font-size:17px">'+esc(h[1])+'</p><button class="btn sec" type="button" data-i="'+i+'" style="min-height:46px;font-size:17px;margin:0">Copiar</button></div>'}).join("");
 $("hts").onclick=function(e){var b=e.target.closest("button");if(!b)return;copiar(HTS[+b.getAttribute("data-i")][1],b)};
 })();
-</script><script defer src="acess.js"></script><script defer src="vida.js"></script></body></html>
+</script></body></html>
